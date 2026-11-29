@@ -15,5 +15,7 @@ export type CommandEnvironment = z.infer<typeof commandEnvironmentSchema>;
 export function readCommandEnvironment(
   source: Readonly<Record<string, string | undefined>> = process.env,
 ): Readonly<CommandEnvironment> {
-  return parseEnvironment(commandEnvironmentSchema, source);
+  return parseEnvironment(commandEnvironmentSchema, source, {
+    USER_AGENT_CONTACT: "you@example.com",
+  });
 }

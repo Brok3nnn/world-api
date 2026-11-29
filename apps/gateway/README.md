@@ -22,7 +22,7 @@ through the recipe engine when it is stale. The design is in
 | `src/responses/` | Response builders shared by routes and stages, such as the contract error body |
 | `src/env.ts`, `src/log-events.ts` | Configuration (`LOG_LEVEL`, `USER_AGENT_CONTACT`) and the named log events |
 | `src/adapters/stdout/` | The `Logger` that writes one JSON line per event |
-| `src/entry/` | `local-gateway` (the seeded in-process database, Postgres adapters and the real engine), the Node entry, and the server that adapts Node's HTTP to the app |
+| `src/entry/` | `local-gateway` (the seeded in-process database, Postgres adapters and the real engine), the Node entry, the server that adapts Node's HTTP to the app, and the configuration check `pnpm dev:gateway` runs first |
 | `src/proof/` | Proof B: `proveGateway`, its report, and the `proof` command (`pnpm proof:gateway`) |
 
 The endpoint directory, value store, endpoint status store and catalog search each have one

@@ -59,6 +59,28 @@ describe("parseEnvironment", () => {
     );
   });
 
+  it("shows the example of each variable it names, and of no other", () => {
+    const examples = {
+      DATABASE_URL: "https://db.example.com/main",
+      LOG_LEVEL: "info",
+      UNRELATED: "x",
+    };
+
+    expect(thrownMessage(() => parseEnvironment(schema, { LOG_LEVEL: "loud" }, examples))).toBe(
+      "Error: Invalid configuration. Check these variables: DATABASE_URL, LOG_LEVEL, " +
+        "MODEL_GATEWAY_API_KEY. Example: DATABASE_URL=https://db.example.com/main LOG_LEVEL=info",
+    );
+  });
+
+  it("stays one line with examples, and ends with the last of them", () => {
+    const message = thrownMessage(() =>
+      parseEnvironment(schema, { ...VALID, LOG_LEVEL: "loud" }, { LOG_LEVEL: "info" }),
+    );
+
+    expect(message.split("\n")).toHaveLength(1);
+    expect(message.endsWith("Example: LOG_LEVEL=info")).toBe(true);
+  });
+
   it("never puts a value into the message", () => {
     const secret = "short-secret";
 

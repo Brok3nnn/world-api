@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `@core/topeka-weather` answers `"conditions": "Not reported"` when the station sends an empty
   description, which used to leave a gap in the `text` sentence. The sentence now reads
   `It is 6 °C at Topeka, Philip Billard Municipal Airport; conditions: Cloudy and Windy.`
+- `pnpm dev:gateway` without a valid `USER_AGENT_CONTACT` prints one line that names the
+  variable with an example value and exits with code 1, instead of a stack trace and a process
+  that keeps waiting. The proofs and the recorder show the same example.
 - `pnpm dev:gateway` no longer stops on a request the Fetch API cannot represent, such as `TRACE`
   or a malformed `Host` header: it answers `400 invalid_request` with a request id.
 - `csv` columns follow the order of the endpoint's output spec instead of the key order of

@@ -9,13 +9,17 @@ import { userAgentFor } from "@repo/recipes/egress/user-agent";
 import { createStdoutLogger } from "../adapters/stdout/stdout-logger";
 import { readGatewayEnvironment } from "../env";
 import { LOG_EVENTS } from "../log-events";
+import { environmentOrExit } from "./environment-or-exit";
 import { createLocalGateway } from "./local-gateway";
 import { serveNode } from "./node-server";
 
 /** Where the gateway listens when it runs on Node locally. */
 const LOCAL_PORT = 8787;
 
-const environment = readGatewayEnvironment();
+const environment = environmentOrExit(readGatewayEnvironment, {
+  report: (line) => process.stderr.write(`${line}\n`),
+  exit: (code) => process.exit(code),
+});
 const clock: Clock = { now: () => new Date() };
 const random: RandomSource = { bytes: (length) => crypto.getRandomValues(new Uint8Array(length)) };
 const logger = createStdoutLogger({

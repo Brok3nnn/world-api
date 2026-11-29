@@ -23,7 +23,9 @@ Every variable is listed here, read in one `env.ts`, and present by name in `.en
 
 - `env.ts` passes its schema and the environment to `parseEnvironment` from `packages/core` and
   exports the frozen, typed result. A missing or malformed variable stops the process at start
-  with a message that names every such variable and never contains a value.
+  with one line that names every such variable, shows an example value for it and never
+  contains a value that was set. `pnpm dev:gateway` checks this before it starts watching and
+  exits with code 1.
 - Commands read the repository's `.env` when it exists (`node --env-file-if-exists`); every
   other `.env*` file is ignored by Git.
 - Behaviour that differs by environment is an adapter choice in a composition root, never a

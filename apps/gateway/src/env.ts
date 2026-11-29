@@ -9,9 +9,12 @@ const gatewayEnvironmentSchema = z.object({
 
 export type GatewayEnvironment = z.infer<typeof gatewayEnvironmentSchema>;
 
+/** A value that works for each variable, shown when the gateway cannot start without it. */
+const EXAMPLES = { LOG_LEVEL: "info", USER_AGENT_CONTACT: "you@example.com" };
+
 /** The gateway's configuration, read once at start-up; a missing variable stops it there. */
 export function readGatewayEnvironment(
   source: Readonly<Record<string, string | undefined>> = process.env,
 ): Readonly<GatewayEnvironment> {
-  return parseEnvironment(gatewayEnvironmentSchema, source);
+  return parseEnvironment(gatewayEnvironmentSchema, source, EXAMPLES);
 }
