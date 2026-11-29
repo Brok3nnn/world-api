@@ -18,7 +18,7 @@ map in `package.json`; anything not listed there is private to this package.
 | `log/` | `logger` (port, `LogLevel`, `LogFields`) |
 | `freshness/` | `freshness-seconds`, `next-refresh`, `effective-max-age`, `is-stale`, `within-grace` |
 | `status/` | `endpoint-transitions`, `build-transitions`, `can-transition`, `next-endpoint-status` |
-| `shape/` | `supported-shapes`, `render-number`, `render-text`, `render-csv`, `shape-failure` |
+| `shape/` | `supported-shapes`, `render-number`, `render-text`, `render-csv`, `order-fields` (a value in the field order of its output spec), `shape-failure` |
 | `sources/` | `usable-source` (`isUsableSource`: `green` and checked within 90 days) |
 | `pricing/` | `call-price` (credits from what a recipe reads), `exceeds-price-cap` (a price against `max_price`, both in credits) |
 

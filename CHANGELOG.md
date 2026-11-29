@@ -19,6 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   or a malformed `Host` header: it answers `400 invalid_request` with a request id.
 - `csv` columns follow the order of the endpoint's output spec instead of the key order of
   Postgres `jsonb`.
+- The fields of `data` in a `json` answer follow the same order on every call. A value served
+  from the database used to come back in the key order of Postgres `jsonb`, unlike the first
+  answer.
 - `GET /search` answers a query with a NUL character with `400 invalid_request` instead of `500`.
 - `pnpm test` passes in a checkout whose path contains a space.
 - The `429` hint says "1 second", not "1 seconds".

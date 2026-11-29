@@ -1,5 +1,6 @@
 import type { OutputSchemaNode } from "@repo/contracts/endpoint/output-schema";
 import type { OutputSpec } from "@repo/contracts/endpoint/output-spec";
+import { fieldOrder } from "./field-order";
 
 /**
  * How an output spec maps to a table. `row`: its fields are the columns of a single row.
@@ -14,18 +15,14 @@ function isScalar(node: OutputSchemaNode): boolean {
 }
 
 /**
- * The column names of an object whose fields are all scalars, or `null`. Required fields come
- * first, in the order the spec lists them: Postgres `jsonb` does not keep the order of keys.
+ * The column names of an object whose fields are all scalars, or `null`, in the field order of
+ * the spec: required fields first, as the spec lists them.
  */
 function flatColumns(node: OutputSchemaNode): string[] | null {
   if (node.type !== "object") {
     return null;
   }
-  const required = node.required ?? [];
-  const names = [
-    ...required,
-    ...Object.keys(node.properties).filter((name) => !required.includes(name)),
-  ];
+  const names = fieldOrder(node);
   const flat = names.length > 0 && Object.values(node.properties).every(isScalar);
   return flat ? names : null;
 }

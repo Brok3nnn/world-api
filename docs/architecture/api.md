@@ -57,7 +57,7 @@ Every successful `json` response has exactly these fields:
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `data` | Object | The value. Only fields of the endpoint's output spec |
+| `data` | Object | The value. Only fields of the endpoint's output spec, in its order: required fields first, as the spec lists them |
 | `as_of` | UTC instant | When the value was observed at the source |
 | `sources` | Array, at least one | Every source that contributed: `name`, `url` (where it publishes its data), `licence` (short name) and `attribution`, the text its licence requires next to the value, or `null` when it requires none |
 | `next_refresh` | UTC instant | Earliest time a newer value can exist |
@@ -65,7 +65,9 @@ Every successful `json` response has exactly these fields:
 | `price_credits` | Integer | The price of this call in credits. Reported only; nothing is charged |
 
 `sources` carries nothing else the registry keeps about a source: its terms, tier and review
-date stay internal.
+date stay internal. A value served from the database is the same text as the one a refresh
+just produced: Postgres `jsonb` does not keep the order of keys, so `data` is ordered by the
+output spec on every call.
 
 ## Shapes
 

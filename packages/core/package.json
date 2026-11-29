@@ -33,6 +33,7 @@
     "./shape/render-number": "./src/shape/render-number.ts",
     "./shape/render-text": "./src/shape/render-text.ts",
     "./shape/render-csv": "./src/shape/render-csv.ts",
+    "./shape/order-fields": "./src/shape/order-fields.ts",
     "./sources/usable-source": "./src/sources/usable-source.ts"
   },
   "scripts": {

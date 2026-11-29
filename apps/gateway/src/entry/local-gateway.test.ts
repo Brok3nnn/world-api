@@ -140,6 +140,24 @@ describe("createLocalGateway", () => {
     );
   });
 
+  it("answers a call served from the database with the same JSON text as the first, although jsonb sorts the keys", async () => {
+    const { call, client } = await localGateway();
+
+    const first = await (await call("/@core/topeka-weather")).text();
+    const fetched = client.requests.length;
+    const cached = await (await call("/@core/topeka-weather")).text();
+
+    expect(client.requests).toHaveLength(fetched);
+    expect(cached).toBe(first);
+    expect(Object.keys(envelopeSchema.parse(JSON.parse(cached)).data)).toEqual([
+      "station",
+      "conditions",
+      "temperature_c",
+      "wind_kmh",
+      "humidity_percent",
+    ]);
+  });
+
   it("keeps the column order of the output spec in csv, although jsonb sorts the keys", async () => {
     const { call } = await localGateway();
 
