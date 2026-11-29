@@ -12,13 +12,24 @@ import {
   RESPONSE_EXAMPLE,
   RESPONSE_FIELDS,
 } from "../constants";
+import type { LiveEndpoint } from "../data/queries";
 import { ErrorCodeTable } from "./error-code-table";
+import { LiveEndpoints } from "./live-endpoints";
 import { ReferenceTable } from "./reference-table";
 
-/** The complete single-page API reference. Section ids match `DOC_SECTIONS`. */
-export function DocsReference() {
+interface DocsReferenceProps {
+  liveEndpoints: readonly LiveEndpoint[];
+}
+
+/**
+ * The single-page reference: first the endpoints that exist, then the design of the API as the
+ * prototype shows it. Section ids match `DOC_SECTIONS`.
+ */
+export function DocsReference({ liveEndpoints }: DocsReferenceProps) {
   return (
     <div className="flex min-w-0 flex-col gap-14">
+      <LiveEndpoints endpoints={liveEndpoints} />
+
       <ContentSection
         id="quickstart"
         title="Quickstart"

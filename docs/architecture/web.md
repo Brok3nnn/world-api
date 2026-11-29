@@ -8,8 +8,13 @@ flows, and the account area. All paths in this document are relative to the web 
 every screen reads fixtures through its feature's `data/queries.ts`. Endpoints, statistics,
 publishers and credit balances are fictional; sign-in is simulated in the browser
 (`useSession`, `localStorage`), and API keys are random strings that authenticate nothing. An
-amber notice (`components/layout/prototype-notice.tsx`) says so on every page. The prototype
-also shows features the API does not have, such as probability answers, mixes and `/get`.
+amber notice (`components/layout/prototype-notice.tsx`) says so on every page, the 404 page
+included. The prototype also shows features the API does not have, such as probability answers,
+mixes and `/get`.
+
+One list is real. The Docs page opens with "Live in the gateway": the six endpoints the gateway
+serves, read from the catalog seed of `packages/db`, each with its path and the `curl` command
+that calls it on a local gateway. The page lists them and calls nothing; the notice links to it.
 
 ## Stack
 
@@ -34,6 +39,7 @@ src/
 ├── app/                                 Routes only. Thin: load data, compose feature components.
 │   ├── layout.tsx                       Root: fonts, metadata, providers.
 │   ├── globals.css                      Design tokens (see ../design-system.md).
+│   ├── not-found.tsx                    404 page, outside the shell, with the prototype notice.
 │   └── (platform)/                      Everything inside the app shell.
 │       ├── layout.tsx                   Shell: top header, mobile nav, command menu.
 │       ├── page.tsx                     /                 Request composer + catalog strip
@@ -79,7 +85,7 @@ Features today:
 | `dashboard` | Owner dashboard (`/my-apis`) |
 | `account` | The viewer, the client session (`useSession`), log in / sign up dialog, header account menu, `AuthGate`, settings |
 | `publishers` | Public profile pages |
-| `docs` | Single-page reference (`/docs`) |
+| `docs` | Single-page reference (`/docs`): the endpoints that exist, then the API as the prototype shows it |
 | `home` | Home hero composition |
 Create a sub-folder only when it has content; do not pre-create empty folders.
 

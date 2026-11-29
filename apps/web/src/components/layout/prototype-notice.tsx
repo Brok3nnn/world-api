@@ -1,9 +1,10 @@
 import { FlaskConicalIcon } from "lucide-react";
+import Link from "next/link";
 
 /**
  * Says on every page that this app is a design prototype. Everything it shows is typed sample
  * data: no call reaches the data API, nothing is charged, and sign-in and keys stay in the
- * browser.
+ * browser. It points to the one list of endpoints that exist.
  */
 export function PrototypeNotice() {
   return (
@@ -14,7 +15,14 @@ export function PrototypeNotice() {
           <strong className="font-semibold text-ink-950">UI prototype — sample data.</strong>{" "}
           Endpoints, numbers, publishers, accounts and keys here are fictional. Nothing is fetched,
           charged or stored beyond this browser. Creating APIs, probability answers and the MCP
-          server are planned, not built.
+          server are planned, not built. The endpoints that exist are listed under{" "}
+          <Link
+            href="/docs#live"
+            className="font-medium text-ink-950 underline underline-offset-2 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            Live in the gateway
+          </Link>
+          .
         </span>
       </p>
     </aside>

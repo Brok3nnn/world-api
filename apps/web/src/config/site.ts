@@ -11,6 +11,8 @@ export const siteConfig = {
   apiBaseUrl: "https://api.example.com",
   mcpUrl: "https://api.example.com/mcp",
   llmsTxtUrl: "https://api.example.com/llms.txt",
+  /** Where `pnpm dev:gateway` serves the real endpoints by default. */
+  localGatewayUrl: "http://127.0.0.1:8787",
   /** Browser UI color. Must equal the `cobalt-700` token in globals.css. */
   themeColor: "#174bc5",
 } as const;

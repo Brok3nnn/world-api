@@ -29,6 +29,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   does not help, instead of "Try again later".
 - The web prototype lists its made-up endpoints under `@sample` instead of the real `@core`,
   counts "sample APIs", and its notice and docs page say which features are planned.
+- The Docs page of the web prototype opens with "Live in the gateway": the six endpoints the
+  gateway serves, with their paths and a `curl` line each, apart from the 22 samples. The notice
+  on every page links to it.
+- The 404 page of the web prototype carries the prototype notice and links to the samples and
+  to the live endpoints, in place of "Create API".
 - `next dev` no longer writes `apps/web/AGENTS.md` when an AI coding agent runs it.
 - Dependencies: PGlite 0.6, React 19.3.1, Tailwind CSS 4.3.5, lucide-react 1.79, knip 6.48 and
   shadcn 4.23.1.

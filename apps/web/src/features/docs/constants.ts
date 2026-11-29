@@ -4,6 +4,7 @@ import {
   LinkIcon,
   PlugIcon,
   RocketIcon,
+  ServerIcon,
   TriangleAlertIcon,
 } from "lucide-react";
 import type { SectionNavItem } from "@/components/shared/section-nav";
@@ -11,6 +12,7 @@ import { sampleCreditCosts, siteConfig } from "@/config/site";
 import { formatNumber } from "@/lib/format";
 
 export const DOC_SECTIONS: readonly SectionNavItem[] = [
+  { id: "live", label: "Live endpoints", icon: ServerIcon },
   { id: "quickstart", label: "Quickstart", icon: RocketIcon },
   { id: "parameters", label: "The link", icon: LinkIcon },
   { id: "response", label: "Response", icon: BracesIcon },

@@ -297,7 +297,9 @@ with search, single-flight refresh, grace periods and degradation, on the real P
 
 **Does not.** The web app is a prototype on sample data. Its endpoints, statistics, publishers
 and credit balances are fictional, sign-in is simulated in the browser, API keys are random
-strings, and it never calls the gateway. A notice on every page says so.
+strings, and it never calls the gateway. A notice on every page says so. Only the "Live in the
+gateway" section of its Docs page shows what exists: the six catalog endpoints, each with its
+path and a `curl` line, read from the catalog seed.
 
 **Planned, not built.** The builder agent that turns a natural-language request into a new,
 tested endpoint ([design](docs/architecture/builder.md)); publishing one's own data; accounts and
