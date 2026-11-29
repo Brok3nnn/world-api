@@ -280,7 +280,7 @@ world-api/
 ├── packages/
 │   ├── contracts/    Zod contracts and the generated OpenAPI 3.1 document
 │   ├── core/         Pure rules: freshness, shapes, statuses, pricing, ids
-│   ├── db/           Drizzle schema, eight migrations, query modules, seed
+│   ├── db/           Drizzle schema, nine migrations, query modules, seed
 │   └── recipes/      Recipe engine, egress policy, output firewall, expression sandbox
 ├── docs/
 │   ├── architecture/ System design, one document per area

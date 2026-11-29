@@ -122,7 +122,7 @@ through Web-standard `Request` and `Response` objects alone.
   sources on demand.
 - `packages/recipes` runs declarative recipes with five step kinds behind an egress policy with
   address pinning, and checks every value with the output firewall.
-- `packages/db` holds the schema of ten tables, eight migrations, the query modules and the
+- `packages/db` holds the schema of ten tables, nine migrations, the query modules and the
   seed: the platform account `@core`, six approved sources and six endpoints.
 - `packages/contracts` and `packages/core` hold the contracts and the pure rules; the OpenAPI
   3.1 document is generated from the contracts and checked for drift.

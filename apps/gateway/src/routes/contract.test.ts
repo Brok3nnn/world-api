@@ -47,6 +47,8 @@ const SUCCESS: Readonly<Record<string, readonly [z.ZodType, object]>> = {
 
 interface Case {
   readonly path: string;
+  /** The method of the call; `GET` when it is left out. */
+  readonly method?: string;
   readonly status: number;
   /** The success body, or `error` with the code of an error body. */
   readonly body?: "envelope" | "search" | "build" | "text";
@@ -58,6 +60,12 @@ interface Case {
 
 const CASES: Readonly<Record<string, Case>> = {
   "GET /healthz": { path: "/healthz", status: 200, body: "text" },
+  "POST /healthz": {
+    path: "/healthz",
+    method: "POST",
+    status: 405,
+    error: "method_not_allowed",
+  },
   "GET /@{owner}/{slug} served": {
     path: "/@core/weather-now-vienna",
     status: 200,
@@ -120,7 +128,7 @@ async function answer(spec: Case): Promise<Response> {
   for (let call = 0; call < (spec.before ?? 0); call += 1) {
     await app(new Request(`https://api.example.com${spec.path}`));
   }
-  return app(new Request(`https://api.example.com${spec.path}`));
+  return app(new Request(`https://api.example.com${spec.path}`, { method: spec.method }));
 }
 
 function expectErrorBody(body: unknown, code: ErrorCode): void {
@@ -152,6 +160,9 @@ describe("the contract of every route", () => {
     if (spec.status === 429 || spec.status === 503) {
       expect(Number(response.headers.get("retry-after"))).toBeGreaterThan(0);
     }
+    if (spec.status === 405) {
+      expect(response.headers.get("allow")).toBe("GET");
+    }
   });
 
   it("answers a defect on any route with the internal_error body and no detail", async () => {
@@ -166,6 +177,6 @@ describe("the contract of every route", () => {
   it("covers every status api.md gives the served routes", () => {
     const covered = new Set([...Object.values(CASES).map((spec) => spec.status), 500]);
 
-    expect([...covered].sort()).toEqual([200, 400, 402, 404, 429, 500, 503]);
+    expect([...covered].sort()).toEqual([200, 400, 402, 404, 405, 429, 500, 503]);
   });
 });

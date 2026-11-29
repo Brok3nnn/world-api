@@ -70,6 +70,14 @@ describe("serveNode", () => {
     expect(await response.json()).toMatchObject({ error: { code: "not_found" } });
   });
 
+  it("sends the allow header of a method a route does not answer", async () => {
+    const response = await fetch(`${base}/healthz`, { method: "POST", body: "ignored" });
+
+    expect(response.status).toBe(405);
+    expect(response.headers.get("allow")).toBe("GET");
+    expect(await response.json()).toMatchObject({ error: { code: "method_not_allowed" } });
+  });
+
   it.each([
     ["a method the Fetch API refuses", "TRACE /healthz HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n"],
     ["a malformed Host header", "GET /healthz HTTP/1.1\r\nHost: a b\r\n\r\n"],

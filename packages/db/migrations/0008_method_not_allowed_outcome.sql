@@ -1,0 +1,2 @@
+ALTER TABLE "usage_events" DROP CONSTRAINT "usage_events_outcome";--> statement-breakpoint
+ALTER TABLE "usage_events" ADD CONSTRAINT "usage_events_outcome" CHECK ("usage_events"."outcome" in ('served', 'building', 'invalid_request', 'payment_required', 'not_found', 'not_buildable', 'method_not_allowed', 'rate_limited', 'internal_error', 'degraded'));

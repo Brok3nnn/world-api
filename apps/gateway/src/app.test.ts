@@ -42,7 +42,7 @@ describe("createApp", () => {
 
   it.each([
     ["an unknown path", "/nowhere", "GET"],
-    ["a method other than GET", "/healthz", "POST"],
+    ["an unknown path, whatever the method", "/nowhere", "POST"],
   ])("answers %s with the not_found contract body", async (_case, path, method) => {
     const response = await call(path, { method });
     const body = errorBodySchema.parse(await response.json());
@@ -50,7 +50,43 @@ describe("createApp", () => {
     expect(response.status).toBe(404);
     expect(body.error.code).toBe("not_found");
     expect(body.error.hint).toBeDefined();
+    expect(response.headers.get("allow")).toBeNull();
     expect(response.headers.get("x-request-id")).toMatch(REQUEST_ID);
+  });
+
+  it.each([
+    ["POST", "/healthz"],
+    ["HEAD", "/healthz"],
+    ["DELETE", "/@core/weather-now-vienna"],
+    ["PUT", "/search?q=weather"],
+    ["OPTIONS", "/builds/bld_1"],
+  ])("answers %s on the route of %s with 405 and the method it allows", async (method, path) => {
+    const response = await call(path, { method });
+
+    expect(response.status).toBe(405);
+    expect(response.headers.get("allow")).toBe("GET");
+    expect(response.headers.get("x-request-id")).toMatch(REQUEST_ID);
+    expect(errorBodySchema.parse(await response.json()).error).toEqual({
+      code: "method_not_allowed",
+      message: "This route answers GET only.",
+      hint: "Send a GET request.",
+    });
+  });
+
+  it("runs no route for a method it does not allow", async () => {
+    let handled = 0;
+    const counting: Route = {
+      matches: () => true,
+      handle: async () => {
+        handled += 1;
+        return new Response("ok");
+      },
+    };
+
+    await call("/anything", { method: "POST" }, [counting]);
+    await call("/anything", undefined, [counting]);
+
+    expect(handled).toBe(1);
   });
 
   it("turns a route that throws into internal_error, without a hint or the defect's detail", async () => {

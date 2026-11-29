@@ -107,6 +107,8 @@ Tests, proofs and `pnpm dev:gateway` run on an in-process Postgres (PGlite), so 
 container is needed to run or verify anything. Its rows live as long as the process. A hosted
 Postgres for deployed environments is **Planned**; none exists.
 
-There are eight migrations, `0000_accounts` to `0007_source_attribution_and_shapes`. The last
-one gives sources a short `licence` with their full `terms` beside it, lets `attribution` be
-empty, and removes the `probability` shape from the usage check.
+There are nine migrations, `0000_accounts` to `0008_method_not_allowed_outcome`. `0007` gives
+sources a short `licence` with their full `terms` beside it, lets `attribution` be empty, and
+removes the `probability` shape from the usage check. `0008` adds the error code
+`method_not_allowed` to the outcomes a usage event may have, since that list is every error
+code of the contract.

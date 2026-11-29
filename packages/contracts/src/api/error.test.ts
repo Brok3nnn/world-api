@@ -10,6 +10,7 @@ describe("ERROR_STATUS", () => {
       payment_required: 402,
       not_found: 404,
       not_buildable: 404,
+      method_not_allowed: 405,
       rate_limited: 429,
       internal_error: 500,
       degraded: 503,

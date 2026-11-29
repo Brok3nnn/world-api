@@ -14,6 +14,20 @@ export type Gateway = (request: Request, client?: ClientConnection) => Promise<R
 /** Every route of the data API, in the order they are tried. */
 const ROUTES: readonly Route[] = [healthzRoute, searchRoute, buildStatusRoute, endpointValueRoute];
 
+/** The one method every route answers, as the `allow` header names it. */
+const ALLOWED_METHOD = "GET";
+
+/** The answer to another method on a path that has a route: `405` with what is allowed. */
+function methodNotAllowed(): Response {
+  const response = errorResponse({
+    code: "method_not_allowed",
+    message: "This route answers GET only.",
+    hint: "Send a GET request.",
+  });
+  response.headers.set("allow", ALLOWED_METHOD);
+  return response;
+}
+
 /** The route for a request, or the contract error a request without one gets. */
 async function answer(
   request: Request,
@@ -25,12 +39,15 @@ async function answer(
   },
 ): Promise<Response> {
   const route = app.routes.find((candidate) => candidate.matches(new URL(request.url).pathname));
-  if (route === undefined || request.method !== "GET") {
+  if (route === undefined) {
     return errorResponse({
       code: "not_found",
       message: "There is no such route.",
       hint: "The data API answers GET requests on the routes of its reference.",
     });
+  }
+  if (request.method !== ALLOWED_METHOD) {
+    return methodNotAllowed();
   }
   return route.handle(request, { requestId, deps: app.deps, client: app.client });
 }

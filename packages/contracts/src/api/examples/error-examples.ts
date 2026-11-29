@@ -29,6 +29,13 @@ export const ERROR_EXAMPLES = {
       hint: "Rephrase the question. You were not charged.",
     },
   },
+  method_not_allowed: {
+    error: {
+      code: "method_not_allowed",
+      message: "This route answers GET only.",
+      hint: "Send a GET request.",
+    },
+  },
   rate_limited: {
     error: { code: "rate_limited", message: "Too many calls.", hint: "Retry after 12 seconds." },
   },

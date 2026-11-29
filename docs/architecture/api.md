@@ -17,7 +17,8 @@ is a `GET`. The schemas in `packages/contracts` are the source of truth and gene
 
 `owner` matches `[a-z0-9_]{2,32}`; `slug` matches `[a-z0-9]+(-[a-z0-9]+)*`, at most 64
 characters, read as sent: a percent-encoded character is not one of them. Anything else is
-`400 invalid_request`. Any other path, and any method but `GET`, is `404 not_found`. A request
+`400 invalid_request`. Any other path is `404 not_found`. Any method but `GET` on a route is
+`405 method_not_allowed` with the header `allow: GET`; `HEAD` is not answered either. A request
 the Fetch API cannot represent, such as `TRACE` or a malformed `Host` header, is
 `400 invalid_request` from the Node server.
 
@@ -99,6 +100,7 @@ Every error is JSON with one stable machine code and what the caller should do:
 | `400` | `invalid_request` | Malformed path, parameter or shape |
 | `402` | `payment_required` | The answer costs more than `max_price`; checked before anything is refreshed, and the hint states the price |
 | `404` | `not_found` | No such endpoint, build or route. A `private`, `building` or `disabled` endpoint gets the same answer, so its existence is not revealed |
+| `405` | `method_not_allowed` | A method other than `GET` on a route; `allow` names the method to use |
 | `429` | `rate_limited` | Too many calls; `retry-after` gives the seconds to wait |
 | `500` | `internal_error` | A defect; the body has a generic message and no hint |
 | `503` | `degraded` | The source failed, or may not be read because its terms check is over 90 days old, and no acceptable value exists; the message says which |
@@ -114,6 +116,7 @@ their bodies are already in the contracts.
 | `x-request-id` | Id of this call, on every response and in every log line |
 | `cache-control` | `public, max-age=<seconds to next_refresh>` for public values; `public, max-age=60` for search pages; otherwise `private, no-store` |
 | `retry-after` | Seconds: on `429`, until the next call is allowed; on `503`, one freshness interval of the endpoint |
+| `allow` | On `405`: `GET`, the one method every route answers |
 
 API keys (`authorization: Bearer <key>`) are **Planned**; today every caller is anonymous and
 rate-limited by address.

@@ -25,6 +25,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `GET /search` answers a query with a NUL character with `400 invalid_request` instead of `500`.
 - `pnpm test` passes in a checkout whose path contains a space.
 - The `429` hint says "1 second", not "1 seconds".
+- A method other than `GET` on a route answers `405 method_not_allowed` with the header
+  `allow: GET` instead of `404 not_found`. The new error code is in the contracts, the OpenAPI
+  document and, as a usage outcome, in the migration `0008_method_not_allowed_outcome`.
 
 ### Changed
 
