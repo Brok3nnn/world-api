@@ -250,7 +250,7 @@ no configuration.
 ```bash
 pnpm verify   # everything CI runs: check, test, build
 pnpm check    # Biome lint and format, tsc, knip, structure, migration and OpenAPI drift checks
-pnpm test     # 1,391 tests in 154 files, with coverage floors per workspace
+pnpm test     # 1,433 tests in 158 files, with coverage floors per workspace
 pnpm build    # production build of the web prototype
 ```
 

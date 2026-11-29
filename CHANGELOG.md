@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-11-29
+
+### Added
+
+- `PORT` sets the port `pnpm dev:gateway` listens on; the default stays `8787`.
+
+### Changed
+
+- A `503 degraded` caused by a source whose terms check is over 90 days old says that retrying
+  does not help, instead of "Try again later".
+- The web prototype lists its made-up endpoints under `@sample` instead of the real `@core`,
+  counts "sample APIs", and its notice and docs page say which features are planned.
+- The Docs page of the web prototype opens with "Live in the gateway": the six endpoints the
+  gateway serves, with their paths and a `curl` line each, apart from the 22 samples. The notice
+  on every page links to it.
+- The 404 page of the web prototype carries the prototype notice and links to the samples and
+  to the live endpoints, in place of "Create API".
+- `next dev` no longer writes `apps/web/AGENTS.md` when an AI coding agent runs it.
+- Dependencies: PGlite 0.6, React 19.3.1, Tailwind CSS 4.3.5, lucide-react 1.79, knip 6.48 and
+  shadcn 4.23.1.
+
 ### Fixed
 
 - `@core/topeka-weather` answers `"conditions": "Not reported"` when the station sends an empty
@@ -28,25 +49,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A method other than `GET` on a route answers `405 method_not_allowed` with the header
   `allow: GET` instead of `404 not_found`. The new error code is in the contracts, the OpenAPI
   document and, as a usage outcome, in the migration `0008_method_not_allowed_outcome`.
-
-### Added
-
-- `PORT` sets the port `pnpm dev:gateway` listens on; the default stays `8787`.
-
-### Changed
-
-- A `503 degraded` caused by a source whose terms check is over 90 days old says that retrying
-  does not help, instead of "Try again later".
-- The web prototype lists its made-up endpoints under `@sample` instead of the real `@core`,
-  counts "sample APIs", and its notice and docs page say which features are planned.
-- The Docs page of the web prototype opens with "Live in the gateway": the six endpoints the
-  gateway serves, with their paths and a `curl` line each, apart from the 22 samples. The notice
-  on every page links to it.
-- The 404 page of the web prototype carries the prototype notice and links to the samples and
-  to the live endpoints, in place of "Create API".
-- `next dev` no longer writes `apps/web/AGENTS.md` when an AI coding agent runs it.
-- Dependencies: PGlite 0.6, React 19.3.1, Tailwind CSS 4.3.5, lucide-react 1.79, knip 6.48 and
-  shadcn 4.23.1.
 
 ### Security
 
@@ -82,5 +84,6 @@ First public release.
 - Documentation, decision records, live proof reports, CI on Node 24 with pnpm 11.28.6, and the
   community files.
 
-[Unreleased]: https://github.com/Brok3nnn/world-api/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/Brok3nnn/world-api/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/Brok3nnn/world-api/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/Brok3nnn/world-api/releases/tag/v1.0.0

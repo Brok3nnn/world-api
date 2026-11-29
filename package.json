@@ -1,6 +1,6 @@
 {
   "name": "world-api",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Real-world data from public sources behind one GET call: each value comes with its date and sources, as JSON, a number, a sentence or CSV.",
   "license": "AGPL-3.0-only",
