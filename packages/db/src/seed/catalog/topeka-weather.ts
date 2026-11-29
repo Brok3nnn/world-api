@@ -30,7 +30,7 @@ export const TOPEKA_WEATHER_ENDPOINT = {
       },
       primary: "temperature_c",
       unit: "°C",
-      sentence: "It is {temperature_c} °C and {conditions} at {station}.",
+      sentence: "It is {temperature_c} °C at {station}; conditions: {conditions}.",
     },
   },
   recipe: {
@@ -45,13 +45,18 @@ export const TOPEKA_WEATHER_ENDPOINT = {
       {
         id: "out",
         use: "transform",
-        expr: `{
-          "station": observation.properties.stationName,
-          "conditions": observation.properties.textDescription,
-          "temperature_c": observation.properties.temperature.value,
-          "wind_kmh": $round(observation.properties.windSpeed.value, 1),
-          "humidity_percent": $round(observation.properties.relativeHumidity.value)
-        }`,
+        // The station sometimes sends an empty description; the value then says so.
+        expr: `(
+          $described := observation.properties.textDescription;
+          $conditions := $type($described) = "string" ? $trim($described) : "";
+          {
+            "station": observation.properties.stationName,
+            "conditions": $conditions != "" ? $conditions : "Not reported",
+            "temperature_c": observation.properties.temperature.value,
+            "wind_kmh": $round(observation.properties.windSpeed.value, 1),
+            "humidity_percent": $round(observation.properties.relativeHumidity.value)
+          }
+        )`,
       },
     ],
     output: "out",

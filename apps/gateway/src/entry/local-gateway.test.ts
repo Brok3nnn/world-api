@@ -45,10 +45,10 @@ afterEach(async () => {
 });
 
 /** The local gateway over the test database, with the network replaced by the recordings. */
-async function localGateway(now: Date = RECORDED_AT) {
+async function localGateway(now: Date = RECORDED_AT, recordings = CATALOG_RECORDINGS) {
   const client = createFakeHttpClient(
     Object.fromEntries(
-      CATALOG_RECORDINGS.map(({ url, status, contentType, body }) => [
+      recordings.map(({ url, status, contentType, body }) => [
         url,
         { status, contentType: contentType ?? undefined, body },
       ]),
@@ -115,6 +115,29 @@ describe("createLocalGateway", () => {
 
     expect(await response.text()).toBe("9");
     expect(client.requests).toHaveLength(fetched);
+  });
+
+  it.each([
+    ["the station's description", '"textDescription": "Clear"', "Clear"],
+    [
+      "that none was reported when the description is empty",
+      '"textDescription": ""',
+      "Not reported",
+    ],
+  ])("answers Topeka's conditions with %s, as a value and in the sentence", async (_case, sent, conditions) => {
+    const recordings = CATALOG_RECORDINGS.map((recording) => ({
+      ...recording,
+      body: recording.body.replace('"textDescription": "Clear"', sent),
+    }));
+    const { call } = await localGateway(RECORDED_AT, recordings);
+
+    const envelope = envelopeSchema.parse(await (await call("/@core/topeka-weather")).json());
+    const sentence = await (await call("/@core/topeka-weather?shape=text")).text();
+
+    expect(envelope.data.conditions).toBe(conditions);
+    expect(sentence).toBe(
+      `It is 9 °C at Topeka, Philip Billard Municipal Airport; conditions: ${conditions}.`,
+    );
   });
 
   it("keeps the column order of the output spec in csv, although jsonb sorts the keys", async () => {

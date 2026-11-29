@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `@core/topeka-weather` answers `"conditions": "Not reported"` when the station sends an empty
+  description, which used to leave a gap in the `text` sentence. The sentence now reads
+  `It is 6 °C at Topeka, Philip Billard Municipal Airport; conditions: Cloudy and Windy.`
 - `pnpm dev:gateway` no longer stops on a request the Fetch API cannot represent, such as `TRACE`
   or a malformed `Host` header: it answers `400 invalid_request` with a request id.
 - `csv` columns follow the order of the endpoint's output spec instead of the key order of
