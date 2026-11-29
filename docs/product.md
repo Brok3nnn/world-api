@@ -1,6 +1,6 @@
 # Product
 
-World API (a working name) is a real-world data API: anyone, a person or an AI agent, gets a
+World API is a real-world data API: anyone, a person or an AI agent, gets a
 real-world value with a single `GET` call, in the shape they ask for. This document describes
 the product idea and marks what exists today. Every domain term has one name, defined in
 [glossary.md](glossary.md).

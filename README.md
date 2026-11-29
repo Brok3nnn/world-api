@@ -1,7 +1,11 @@
 # World API
 
-Real-world data behind one `GET` call, in the shape you ask for: a declarative recipe engine
-and a portable data API gateway over live public sources.
+- **What it is:** an HTTP API, run locally, that serves real-world data from public sources, such
+  as the weather at an airport or US Treasury interest rates. One `GET` call returns one value.
+- **What you get back:** the value with the time it was observed, its sources, its next refresh,
+  how it was produced and its price in credits, as JSON, a bare number, a sentence or CSV.
+- **How to try it:** `pnpm install`, then `USER_AGENT_CONTACT=you@example.com pnpm dev:gateway`,
+  then `curl http://127.0.0.1:8787/@core/topeka-weather`. No account, API key or container.
 
 [![CI](https://github.com/Brok3nnn/world-api/actions/workflows/ci.yml/badge.svg)](https://github.com/Brok3nnn/world-api/actions/workflows/ci.yml)
 [![Licence: AGPL-3.0-only](https://img.shields.io/badge/licence-AGPL--3.0--only-blue.svg)](LICENSE)
@@ -10,11 +14,12 @@ and a portable data API gateway over live public sources.
 
 ## Overview
 
-World API (a working name) answers `GET /@core/topeka-weather` with the latest weather at Topeka
-airport, as JSON, a bare number, a sentence or CSV. Each endpoint is backed by a **recipe**, a
-declarative document that fetches approved public sources, extracts and computes the value, and
-is checked against the endpoint's output spec before anything is stored or returned. No model
-runs when a value is served.
+World API is a declarative recipe engine and a portable data API gateway over live public
+sources. It answers `GET /@core/topeka-weather` with the latest weather at Topeka airport, as
+JSON, a bare number, a sentence or CSV. Each endpoint is backed by a **recipe**, a declarative
+document that fetches approved public sources, extracts and computes the value, and is checked
+against the endpoint's output spec before anything is stored or returned. No model runs when a
+value is served.
 
 - Every endpoint answers in one envelope, `data`, `as_of`, `sources`, `next_refresh`, `method`
   and `price_credits`, and the same value comes as a bare `number`, a `text` sentence or `csv`.
@@ -200,8 +205,10 @@ The reasoning is recorded in [docs/decisions/](docs/decisions/README.md):
   mechanical.
 - **Postgres through Drizzle, PGlite for tests and local runs**
   ([0004](docs/decisions/0004-database-and-auth.md)). Tests and `pnpm dev:gateway` need no
-  container. PGlite has one connection, so locally the refresh lock is in memory rather than the
-  Postgres advisory lock that multi-instance deployments use.
+  container. PGlite has one connection, so locally the refresh lock is in memory. The Postgres
+  advisory lock that a multi-instance deployment would use is written and tested
+  ([`postgres-refresh-lock.ts`](apps/gateway/src/adapters/postgres/postgres-refresh-lock.ts)),
+  but no deployment exists.
 - **JSONata and RE2** ([0012](docs/decisions/0012-recipe-expression-and-pattern-languages.md)).
   Pure, portable and linear-time; recipes give up backreferences and lookaround.
 - **TypeScript everywhere, run by Node's type stripping**
@@ -294,8 +301,16 @@ strings, and it never calls the gateway. A notice on every page says so.
 
 **Planned, not built.** The builder agent that turns a natural-language request into a new,
 tested endpoint ([design](docs/architecture/builder.md)); publishing one's own data; accounts and
-API keys; metering and payments. Prices are reported in `price_credits` but nothing is charged,
-and `/builds/{id}` answers `404` because nothing creates builds yet.
+API keys; metering and payments. Prices are reported in `price_credits` but nothing is charged.
+
+**Groundwork for the planned builder.** The build queue is in the repository ahead of the
+builder that would use it: the `builds` and `build_events` tables, the queries that create,
+claim, advance and finish a build ([`packages/db/src/queries/build/`](packages/db/src/queries/build/)),
+the build contracts, and the gateway's `BuildQueue` port with the route
+[`/builds/{id}`](apps/gateway/src/routes/build-status.ts). What works today: the queries pass
+their tests on the in-process database, and the route checks the id, applies the rate limit and
+reads a build's status. No route or program creates a build, so on a running gateway
+`/builds/{id}` answers `404 not_found` for every id.
 
 Other limits worth knowing:
 
@@ -312,7 +327,8 @@ Other limits worth knowing:
 All of the following is **Planned**:
 
 - The builder agent: interpret a request, pick approved sources, draft and test a recipe, publish
-  a private endpoint, and repair recipes whose source changed.
+  a private endpoint, and repair recipes whose source changed. Its build queue and the
+  `/builds/{id}` route exist as groundwork (see [Status and limitations](#status-and-limitations)).
 - Accounts, hashed API keys and per-key limits; then metering and billing.
 - Publishing one's own data (push, pull, file, existing API) with server-enforced output rules.
 - One MCP server with `search` and `get` tools for AI agents.

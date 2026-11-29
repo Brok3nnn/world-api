@@ -2,7 +2,7 @@
   "name": "world-api",
   "version": "1.0.0",
   "private": true,
-  "description": "One GET call for a real-world value, in the shape you ask for: a recipe engine with an SSRF-safe egress policy and a portable data API gateway.",
+  "description": "Real-world data from public sources behind one GET call: each value comes with its date and sources, as JSON, a number, a sentence or CSV.",
   "license": "AGPL-3.0-only",
   "author": "Balint Vitan (https://github.com/Brok3nnn)",
   "repository": {
