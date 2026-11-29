@@ -29,6 +29,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `allow: GET` instead of `404 not_found`. The new error code is in the contracts, the OpenAPI
   document and, as a usage outcome, in the migration `0008_method_not_allowed_outcome`.
 
+### Added
+
+- `PORT` sets the port `pnpm dev:gateway` listens on; the default stays `8787`.
+
 ### Changed
 
 - A `503 degraded` caused by a source whose terms check is over 90 days old says that retrying

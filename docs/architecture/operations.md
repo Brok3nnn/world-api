@@ -20,6 +20,7 @@ Every variable is listed here, read in one `env.ts`, and present by name in `.en
 | --- | --- | --- | --- |
 | `USER_AGENT_CONTACT` | Gateway; the recipe recorder and the proofs | Yes, to start the gateway or a command that fetches | A contact for source operators, an `https` URL or an email address, sent in the User-Agent `recipe-engine/1 (+<contact>)` of every live fetch. Some sources, such as api.weather.gov, require one |
 | `LOG_LEVEL` | Gateway | No, default `info` | Least severe level written: `debug`, `info`, `warn` or `error` |
+| `PORT` | Gateway | No, default `8787` | TCP port the Node entry listens on, on `127.0.0.1`: 1 to 65535 |
 
 - `env.ts` passes its schema and the environment to `parseEnvironment` from `packages/core` and
   exports the frozen, typed result. A missing or malformed variable stops the process at start
@@ -36,7 +37,7 @@ Every variable is listed here, read in one `env.ts`, and present by name in `.en
 | Command | Does |
 | --- | --- |
 | `pnpm install` | Installs every workspace |
-| `pnpm dev:gateway` | Starts the gateway on `127.0.0.1:8787` with the seeded catalog, restarting on changes |
+| `pnpm dev:gateway` | Starts the gateway on `127.0.0.1:8787`, or on the port in `PORT`, with the seeded catalog, restarting on changes |
 | `pnpm dev:web` | Starts the web prototype on `localhost:3000` |
 | `pnpm check` | Lint, types, dead code, structure, migration and OpenAPI checks |
 | `pnpm test` | All tests, with coverage floors |

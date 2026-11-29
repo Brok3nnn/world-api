@@ -243,6 +243,7 @@ no configuration.
 | --- | --- | --- | --- |
 | `USER_AGENT_CONTACT` | For `pnpm dev:gateway`, the proofs and the recorder | None | How a source's operator can reach you: an `https` URL or an email address, sent in the User-Agent `recipe-engine/1 (+<contact>)` of every live fetch. The gateway refuses to start without a valid one |
 | `LOG_LEVEL` | No | `info` | Least severe level the gateway writes: `debug`, `info`, `warn` or `error` |
+| `PORT` | No | `8787` | TCP port `pnpm dev:gateway` listens on, on `127.0.0.1` |
 
 ## Testing and quality checks
 

@@ -13,9 +13,6 @@ import { environmentOrExit } from "./environment-or-exit";
 import { createLocalGateway } from "./local-gateway";
 import { serveNode } from "./node-server";
 
-/** Where the gateway listens when it runs on Node locally. */
-const LOCAL_PORT = 8787;
-
 const environment = environmentOrExit(readGatewayEnvironment, {
   report: (line) => process.stderr.write(`${line}\n`),
   exit: (code) => process.exit(code),
@@ -44,8 +41,8 @@ const gateway = await createLocalGateway({
   },
 });
 
-await serveNode(gateway, LOCAL_PORT);
+await serveNode(gateway, environment.PORT);
 logger.log("info", LOG_EVENTS.started, {
-  url: `http://127.0.0.1:${LOCAL_PORT}`,
+  url: `http://127.0.0.1:${environment.PORT}`,
   endpoints: CATALOG_ENDPOINTS.length,
 });

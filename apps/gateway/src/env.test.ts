@@ -2,11 +2,33 @@ import { describe, expect, it } from "vitest";
 import { readGatewayEnvironment } from "./env";
 
 describe("readGatewayEnvironment", () => {
-  it("reads the contact and defaults the log level to info", () => {
+  it("reads the contact and defaults the log level to info and the port to 8787", () => {
     expect(readGatewayEnvironment({ USER_AGENT_CONTACT: "https://example.com/contact" })).toEqual({
       LOG_LEVEL: "info",
+      PORT: 8787,
       USER_AGENT_CONTACT: "https://example.com/contact",
     });
+  });
+
+  it("reads the port as a number", () => {
+    const environment = readGatewayEnvironment({
+      PORT: "9090",
+      USER_AGENT_CONTACT: "you@example.com",
+    });
+
+    expect(environment.PORT).toBe(9090);
+  });
+
+  it.each([
+    ["empty", ""],
+    ["not a number", "http"],
+    ["not whole", "8787.5"],
+    ["zero", "0"],
+    ["above the last port", "65536"],
+  ])("stops at start-up with a port that is %s, and shows one that works", (_case, port) => {
+    expect(() =>
+      readGatewayEnvironment({ PORT: port, USER_AGENT_CONTACT: "you@example.com" }),
+    ).toThrow("Invalid configuration. Check these variables: PORT. Example: PORT=8787");
   });
 
   it("stops at start-up without a contact or with an unknown level, naming both", () => {

@@ -20,7 +20,7 @@ through the recipe engine when it is stale. The design is in
 | `src/catalog/` | Tests that run each seeded catalog endpoint over recorded responses (`catalog/testing/`) |
 | `src/testing/` | `test-deps`: the ports with fakes, and a served endpoint to build test data from |
 | `src/responses/` | Response builders shared by routes and stages, such as the contract error body |
-| `src/env.ts`, `src/log-events.ts` | Configuration (`LOG_LEVEL`, `USER_AGENT_CONTACT`) and the named log events |
+| `src/env.ts`, `src/log-events.ts` | Configuration (`LOG_LEVEL`, `PORT`, `USER_AGENT_CONTACT`) and the named log events |
 | `src/adapters/stdout/` | The `Logger` that writes one JSON line per event |
 | `src/entry/` | `local-gateway` (the seeded in-process database, Postgres adapters and the real engine), the Node entry, the server that adapts Node's HTTP to the app, and the configuration check `pnpm dev:gateway` runs first |
 | `src/proof/` | Proof B: `proveGateway`, its report, and the `proof` command (`pnpm proof:gateway`) |
@@ -31,8 +31,8 @@ adapters are tested one by one.
 
 `pnpm dev:gateway` starts it on `127.0.0.1:8787`: it migrates and seeds an in-process Postgres
 (PGlite) with the six catalog endpoints, then refreshes each from its live source on the first
-call. It reads `USER_AGENT_CONTACT` and `LOG_LEVEL` from the environment or the repository's
-`.env`.
+call. It reads `USER_AGENT_CONTACT`, `LOG_LEVEL` and `PORT` from the environment or the
+repository's `.env`.
 
 ## Rules
 
